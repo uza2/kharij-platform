@@ -1,0 +1,206 @@
+<!-- 
+    استخدمنا Google Font: 'Cairo' للخط العربي الجذاب.
+    يمكنك تغيير الخط أو إزالته حسب الحاجة.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريج</title>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // سلوك زر الهامبرغر للقائمة في الشاشات الصغيرة
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            hamburger.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            // إغلاق القائمة عند الضغط خارجها
+            document.addEventListener('click', function(e) {
+                if (!navLinks.contains(e.target) && e.target !== hamburger && window.innerWidth < 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <!-- Header ثابت مع شعار ونفبار -->
+    <header>
+        <div class="header-container">
+            <div class="logo">خريج</div>
+            <nav>
+                <button class="hamburger" id="hamburger" aria-label="القائمة">&#9776;</button>
+                <div class="nav-links" id="nav-links">
+                    <a href="index.htm">الرئيسية</a>
+                    <a href="jobs.htm">الوظائف</a>
+                    <a href="about.htm">الدورات</a>
+                    <a href="about.htm">عن المنصة</a>
+                    <a href="contact.htm">تواصل</a>
+                </div>
+            </nav>
+            <!-- زر تسجيل الدخول -->
+           <a href="signin.htm"> <button class="btn-login" >تسجيل الدخول</button></a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section جذاب -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">منصتك للانطلاق نحو المستقبل</h1>
+                <p class="hero-desc"></p>
+                    منصة خريج تجمع بين الوظائف، الدورات، وملفك المهني في مكان واحد. انطلق وحقق طموحاتك مع دعم الوزارة وفرص التدريب المميزة.
+                </p>
+                <a href="test.htm"><button>تسجيل / عرض الوظائف</button></a>
+            </div>
+            <div class="hero-img" aria-label="صورة مكانية">
+                <!-- Placeholder Icon -->
+                <span>🧑‍🎓</span>
+            </div>
+        </section>
+
+        <!-- Section مميزات المنصة -->
+        <section class="features">
+            <!-- بطاقة: ملف موثّق -->
+            <article class="feature-card">
+                <span class="feature-icon" aria-label="ملف موثّق">📄</span>
+                <div>
+                    <div class="feature-title">ملف موثّق</div>
+                    <div class="feature-desc">أنشئ ملفك المهني وشاركه مع الشركات بسهولة وموثوقية.</div>
+                </div>
+            </article>
+            <!-- بطاقة: فرص تدريب -->
+            <article class="feature-card">
+                <span class="feature-icon" aria-label="فرص تدريب">🎓</span>
+                <div>
+                    <div class="feature-title">فرص تدريب</div>
+                    <div class="feature-desc">اكتشف فرص التدريب والتطوير المهني المناسبة لتخصصك.</div>
+                </div>
+            </article>
+            <!-- بطاقة: لوحة الوزارة -->
+            <article class="feature-card">
+                <span class="feature-icon" aria-label="لوحة الوزارة">🏛️</span>
+                <div>
+                    <div class="feature-title">لوحة الوزارة</div>
+                    <div class="feature-desc">تواصل مباشر مع الجهات الرسمية ودعم مستمر للخريجين.</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section عرض وظائف -->
+        <section class="jobs-section">
+            <h2 style="text-align:right; color:var(--primary); margin-bottom:1rem;">فرص وظيفية متاحة</h2>
+            <div class="jobs-list">
+                <!-- وظيفة 1 -->
+                <article class="job-card">
+                    <div class="job-title">مبرمج ويب</div>
+                    <div class="job-company">شركة التقنية الحديثة</div>
+                    <div class="job-location">الرياض</div>
+                    <div class="job-skills">
+                        <span class="skill-badge">HTML</span>
+                        <span class="skill-badge">CSS</span>
+                        <span class="skill-badge">JavaScript</span>
+                    </div>
+                    <button class="job-apply">تقديم</button>
+                </article>
+                <!-- وظيفة 2 -->
+                <article class="job-card">
+                    <div class="job-title">محلل بيانات</div>
+                    <div class="job-company">بيانات الخليج</div>
+                    <div class="job-location">جدة</div>
+                    <div class="job-skills">
+                        <span class="skill-badge">Excel</span>
+                        <span class="skill-badge">SQL</span>
+                        <span class="skill-badge">Python</span>
+                    </div>
+                    <button class="job-apply">تقديم</button>
+                </article>
+                <!-- وظيفة 3 -->
+                <article class="job-card">
+                    <div class="job-title">مصمم جرافيك</div>
+                    <div class="job-company">إبداع ديزاين</div>
+                    <div class="job-location">الدمام</div>
+                    <div class="job-skills">
+                        <span class="skill-badge">Photoshop</span>
+                        <span class="skill-badge">Illustrator</span>
+                        <span class="skill-badge">UI/UX</span>
+                    </div>
+                    <button class="job-apply">تقديم</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section ملف خريج مصغّر -->
+        <section class="profile-section">
+            <article class="profile-card">
+                <div class="profile-img" aria-label="صورة شخصية">👩‍💼</div>
+                <div class="profile-name">سارة أحمد</div>
+                <div class="profile-major">هندسة برمجيات</div>
+                <div class="profile-gpa">المعدل: 4.7 / 5</div>
+                <button class="profile-edit">تحرير الملف</button>
+            </article>
+        </section>
+
+        <!-- Section جدول ورش التقوية -->
+        <section class="workshops-section">
+            <h2 style="text-align:right; color:var(--primary); margin-bottom:1rem;">جدول ورش التقوية</h2>
+            <table class="workshops-table">
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الورشة</th>
+                        <th>الوقت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الأحد</td>
+                        <td>أساسيات البرمجة</td>
+                        <td>4:00 - 6:00 مساءً</td>
+                    </tr>
+                    <tr>
+                        <td>الثلاثاء</td>
+                        <td>تحليل البيانات</td>
+                        <td>5:00 - 7:00 مساءً</td>
+                    </tr>
+                    <tr>
+                        <td>الخميس</td>
+                        <td>تصميم واجهات المستخدم</td>
+                        <td>3:00 - 5:00 مساءً</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <div class="footer-links">
+                    <a href="index.htm">الرئيسية</a>
+                    <a href="jobs.htm">الوظائف</a>
+                    <a href="courses.htm">الدورات</a>
+                    <a href="about.htm">عن المنصة</a>
+                    <a href="contact.htm">تواصل</a>
+                </div>
+                <div class="footer-social">
+                    <span aria-label="تويتر">🐦</span>
+                    <span aria-label="واتساب">💬</span>
+                    <span aria-label="لينكدإن">🔗</span>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2024 خريجتك. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+</body>
+<!-- زر تسجيل الدخول: تصميم مخصص -->
+
+</html>

@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | خريج</title>
+    <!-- متغيرات CSS الأساسية والتصميم العام -->
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #3B82F6;
+            --background: #F9FAFB;
+            --text-main: #374151;
+            --text-secondary: #6B7280;
+            --accent: #F97316;
+            --alert: #EF4444;
+            --card-shadow: 0 2px 8px rgba(30,58,138,0.07);
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Cairo', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+        a { color: var(--primary); text-decoration: none; transition: color 0.2s; }
+        a:hover, a:active { color: var(--accent); }
+        /* ===== Header ثابت مع Navbar ===== */
+        header {
+            position: fixed;
+            top: 0; right: 0; left: 0;
+            background: #fff;
+            box-shadow: var(--card-shadow);
+            z-index: 100;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+        nav ul li a {
+            font-weight: 500;
+            color: var(--text-main);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        nav ul li a:hover, nav ul li a:active {
+            background: var(--secondary);
+            color: #fff;
+        }
+        /* زر قاذف (hamburger) للشاشات الصغيرة */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px; right: 10px;
+                background: #fff;
+                box-shadow: var(--card-shadow);
+                border-radius: var(--radius);
+                min-width: 180px;
+                padding: 1rem 0.5rem;
+            }
+            nav ul.open { display: flex; }
+            .nav-toggle { display: block; }
+        }
+        /* ===== Hero Section ===== */
+        .hero {
+            margin-top: 80px;
+            padding: 2.5rem 1rem 2rem 1rem;
+            background: linear-gradient(90deg, var(--background) 70%, #e0e7ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            max-width: 900px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        .hero-title {
+            font-size: 2.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-align: right;
+        }
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+        .hero-img {
+            width: 100%;
+            max-width: 320px;
+            height: 140px;
+            background: #dbeafe;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            box-shadow: var(--card-shadow);
+            margin-left: auto;
+        }
+        /* ===== نموذج التواصل ===== */
+        .contact-section {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            text-align: right;
+        }
+        label {
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        input, textarea, select {
+            padding: 0.7rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: var(--background);
+            color: var(--text-main);
+            transition: border 0.2s;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        .form-error {
+            color: var(--alert);
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+        .send-btn {
+            background: var(--accent);
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: background 0.2s, box-shadow 0.2s;
+            margin-top: 0.5rem;
+            align-self: flex-end;
+        }
+        .send-btn:hover, .send-btn:active {
+            background: var(--primary);
+            box-shadow: 0 4px 16px rgba(30,58,138,0.13);
+        }
+        /* ===== معلومات الاتصال ===== */
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background: #f3f4f6;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            text-align: right;
+        }
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .info-item {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .map-img {
+            width: 100%;
+            max-width: 320px;
+            height: 120px;
+            background: #d1fae5;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1rem;
+            box-shadow: var(--card-shadow);
+            margin-left: auto;
+        }
+        /* ===== وسائل التواصل الاجتماعي ===== */
+        .social-section {
+            display: flex;
+            flex-direction: row;
+            gap: 1.2rem;
+            justify-content: flex-end;
+            margin-top: 1.2rem;
+        }
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px; height: 38px;
+            background: var(--secondary);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .social-link:hover, .social-link:active {
+            background: var(--accent);
+            transform: scale(1.08);
+        }
+        /* ===== Footer ===== */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 1.5rem 1rem 1rem 1rem;
+            margin-top: 2rem;
+            text-align: right;
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-bottom: 0.7rem;
+        }
+        .footer-links a {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover, .footer-links a:active {
+            color: var(--accent);
+        }
+        .footer-social {
+            display: flex;
+            gap: 0.7rem;
+            justify-content: flex-end;
+        }
+        .footer-social a {
+            background: var(--secondary);
+            color: #fff;
+            border-radius: 50%;
+            width: 32px; height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+        }
+        .footer-social a:hover, .footer-social a:active {
+            background: var(--accent);
+        }
+        .copyright {
+            font-size: 0.95rem;
+            color: #e0e7ff;
+            margin-top: 0.5rem;
+        }
+        /* ===== Responsive Breakpoints ===== */
+        @media (min-width: 768px) {
+            .hero { flex-direction: row; align-items: center; }
+            .hero-img { margin-left: 0; margin-right: 2rem; }
+            .contact-section { flex-direction: row; gap: 2.5rem; }
+            .contact-form { flex: 2; }
+            .info-section { flex: 1; }
+        }
+        @media (min-width: 1024px) {
+            .navbar, .footer-content { padding-right: 0; padding-left: 0; }
+            .hero, .contact-section { padding: 2.5rem 2rem; }
+        }
+        /* ===== طباعة الصفحة ===== */
+        @media print {
+            header, footer, .nav-toggle, .social-section, .footer-social { display: none !important; }
+            body { background: #fff; color: #000; }
+            .hero, .contact-section, .info-section { box-shadow: none; background: #fff; }
+            .send-btn { display: none; }
+        }
+    </style>
+    <!-- أيقونات FontAwesome CDN (لأيقونات التواصل الاجتماعي) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- ===== Header & Navbar ===== -->
+    <header>
+        <div class="navbar">
+            <div class="logo">خريج</div>
+            <nav>
+                <button class="nav-toggle" aria-label="فتح القائمة" onclick="toggleNav()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul id="nav-list">
+                    <li><a href="index.htm">الرئيسية</a></li>
+                    <li><a href="jobs.htm">الوظائف</a></li>
+                    <li><a href="courses.htm">الدورات</a></li>
+                    <li><a href="about.htm">عن المنصة</a></li>
+                    <li><a href="contact.htm">تواصل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- ===== Hero Section ===== -->
+    <main>
+        <section class="hero">
+            <div>
+                <h1 class="hero-title">تواصل معنا</h1>
+                <p class="hero-desc">
+                    يسعدنا استقبال استفساراتكم واقتراحاتكم. فريق الدعم جاهز لمساعدتكم في أي وقت!
+                </p>
+            </div>
+            <div class="hero-img">
+                <!-- صورة مكانية للـ Hero -->
+                <span>صورة مكانية هنا</span>
+            </div>
+        </section>
+        <!-- ===== نموذج التواصل ===== -->
+        <section class="contact-section">
+            <!-- نموذج التواصل -->
+            <form class="contact-form" id="contactForm" autocomplete="off" novalidate>
+                <!-- الاسم الكامل -->
+                <div class="form-group">
+                    <label for="name">الاسم الكامل *</label>
+                    <input type="text" id="name" name="name" required>
+                    <div class="form-error" id="nameError"></div>
+                </div>
+                <!-- البريد الإلكتروني -->
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني *</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="form-error" id="emailError"></div>
+                </div>
+                <!-- رقم الهاتف (اختياري) -->
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف (اختياري)</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <!-- موضوع الرسالة -->
+                <div class="form-group">
+                    <label for="subject">موضوع الرسالة *</label>
+                    <input type="text" id="subject" name="subject" required>
+                    <div class="form-error" id="subjectError"></div>
+                </div>
+                <!-- نص الرسالة -->
+                <div class="form-group">
+                    <label for="message">نص الرسالة *</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                    <div class="form-error" id="messageError"></div>
+                </div>
+                <!-- زر إرسال -->
+                <button type="submit" class="send-btn">إرسال</button>
+            </form>
+            <!-- ===== معلومات الاتصال ===== -->
+            <section class="info-section">
+                <div class="info-list">
+                    <div class="info-item"><i class="fas fa-map-marker-alt"></i> بغداد، العراق</div>
+                    <div class="info-item"><i class="fas fa-phone"></i> +964 770 123 4567</div>
+                    <div class="info-item"><i class="fas fa-envelope"></i> info@khareejtek.com</div>
+                </div>
+                <div class="map-img">
+                    <!-- صورة مكانية لخريطة بغداد -->
+                    <span>خريطة بغداد</span>
+                </div>
+            </section>
+        </section>
+        <!-- ===== وسائل التواصل الاجتماعي ===== -->
+        <section class="social-section">
+            <a class="social-link" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a class="social-link" href="https://twitter.com/" target="_blank" rel="noopener" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+            <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+            <a class="social-link" href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+        </section>
+    </main>
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.htm">الرئيسية</a>
+                <a href="jobs.htm">الوظائف</a>
+                <a href="courses.htm">الدورات</a>
+                <a href="about.htm">عن المنصة</a>
+                <a href="contact.htm">تواصل</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 خريج. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+    <!-- ===== جافاسكريبت: قاذف القائمة والتحقق المبدئي للنموذج ===== -->
+    <script>
+        // قاذف القائمة للشاشات الصغيرة
+        function toggleNav() {
+            const navList = document.getElementById('nav-list');
+            navList.classList.toggle('open');
+        }
+        // تحقق مبدئي من النموذج
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            let valid = true;
+            // الاسم الكامل
+            const name = document.getElementById('name');
+            const nameError = document.getElementById('nameError');
+            if (!name.value.trim()) {
+                nameError.textContent = 'يرجى إدخال الاسم الكامل';
+                valid = false;
+            } else {
+                nameError.textContent = '';
+            }
+            // البريد الإلكتروني
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+            if (!email.value.trim()) {
+                emailError.textContent = 'يرجى إدخال البريد الإلكتروني';
+                valid = false;
+            } else if (!emailPattern.test(email.value.trim())) {
+                emailError.textContent = 'البريد الإلكتروني غير صالح';
+                valid = false;
+            } else {
+                emailError.textContent = '';
+            }
+            // موضوع الرسالة
+            const subject = document.getElementById('subject');
+            const subjectError = document.getElementById('subjectError');
+            if (!subject.value.trim()) {
+                subjectError.textContent = 'يرجى إدخال موضوع الرسالة';
+                valid = false;
+            } else {
+                subjectError.textContent = '';
+            }
+            // نص الرسالة
+            const message = document.getElementById('message');
+            const messageError = document.getElementById('messageError');
+            if (!message.value.trim()) {
+                messageError.textContent = 'يرجى كتابة نص الرسالة';
+                valid = false;
+            } else {
+                messageError.textContent = '';
+            }
+            if (!valid) e.preventDefault();
+        });
+        // إغلاق القائمة عند الضغط خارجها (للجوال)
+        document.addEventListener('click', function(e) {
+            const navList = document.getElementById('nav-list');
+            const navToggle = document.querySelector('.nav-toggle');
+            if (navList.classList.contains('open') && !navList.contains(e.target) && !navToggle.contains(e.target)) {
+                navList.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html></div>

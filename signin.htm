@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تسجيل الدخول إلى خريج</title>
+    <!-- متغيرات CSS الأساسية والتصميم العام -->
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #3B82F6;
+            --background: #F9FAFB;
+            --text-main: #374151;
+            --text-secondary: #6B7280;
+            --accent: #F97316;
+            --alert: #EF4444;
+            --card-shadow: 0 2px 16px rgba(30,58,138,0.08);
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Cairo', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+        a { color: var(--secondary); text-decoration: none; transition: color 0.2s; }
+        a:hover, a:active { color: var(--accent); }
+        /* Header ثابت */
+        header {
+            background: var(--primary);
+            color: #fff;
+            position: fixed;
+            top: 0; right: 0; left: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.07);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        nav a {
+            color: #fff;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a:active {
+            background: var(--secondary);
+            color: #fff;
+        }
+        /* زر القاذف للهامبورجر */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        /* قائمة الهاتف */
+        .nav-mobile {
+            display: none;
+            flex-direction: column;
+            background: var(--primary);
+            position: absolute;
+            top: 100%; right: 0; left: 0;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.07);
+            padding: 1rem 0;
+            z-index: 99;
+        }
+        .nav-mobile a {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        /* Hero Section */
+        main {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .hero {
+            text-align: right;
+            margin: 2rem 0 1.5rem 0;
+            max-width: 400px;
+        }
+        .hero-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        /* نموذج تسجيل الدخول */
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 2rem 1.5rem;
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+            text-align: right;
+            display: block;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--background);
+            color: var(--text-main);
+            transition: border 0.2s;
+        }
+        input:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        .btn-login {
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.08);
+        }
+        .btn-login:hover, .btn-login:active {
+            background: var(--primary);
+            box-shadow: 0 4px 16px rgba(30,58,138,0.12);
+        }
+        .form-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.98rem;
+            margin-top: 0.5rem;
+        }
+        .form-links a {
+            color: var(--accent);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .form-links a:hover, .form-links a:active {
+            color: var(--alert);
+        }
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 2rem 1rem 1rem 1rem;
+            margin-top: 2rem;
+            text-align: right;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 0.7rem;
+        }
+        .footer-links a {
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover, .footer-links a:active {
+            color: var(--accent);
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.7rem;
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            background: var(--secondary);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.3rem;
+            transition: background 0.2s;
+        }
+        .footer-social a:hover, .footer-social a:active {
+            background: var(--accent);
+        }
+        .footer-copyright {
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+        /* استجابة الشاشات */
+        @media (max-width: 1024px) {
+            .navbar, .footer-content { max-width: 900px; }
+        }
+        @media (max-width: 768px) {
+            .navbar, .footer-content { max-width: 100%; }
+            .hero, .card { max-width: 100%; }
+            .footer-links { gap: 1rem; }
+        }
+        @media (max-width: 600px) {
+            .navbar { padding: 0.5rem 0.5rem; }
+            .hero { margin: 1.2rem 0 1rem 0; }
+            .card { padding: 1.2rem 0.7rem; }
+            .footer-content { padding: 0; }
+            .footer-links { flex-direction: column; gap: 0.5rem; }
+        }
+        /* إظهار زر الهامبورجر وإخفاء الروابط في الهاتف */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .nav-toggle { display: block; }
+            .nav-mobile { display: flex; }
+        }
+        /* طباعة */
+        @media print {
+            header, footer, .nav-mobile, .nav-toggle { display: none !important; }
+            body { background: #fff; color: #000; }
+            .card { box-shadow: none; border: 1px solid #ddd; }
+            main { padding-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header ثابت مع شعار ونفبار -->
+    <header>
+        <div class="navbar">
+            <div class="logo">خريج</div>
+            <nav>
+                <a href="index.htm">الرئيسية</a>
+                <a href="jobs.htm">الوظائف</a>
+                <a href="courses.htm">الدورات</a>
+                <a href="about.htm">عن المنصة</a>
+                <a href="contact.htm">تواصل</a>
+            </nav>
+            <button class="nav-toggle" aria-label="فتح القائمة" onclick="toggleNav()">
+                &#9776;
+            </button>
+        </div>
+        <!-- قائمة الهاتف تظهر عند الضغط على زر الهامبورجر -->
+        <div class="nav-mobile" id="navMobile" style="display:none;">
+            <a href="index.htm">الرئيسية</a>
+                <a href="jobs.htm">الوظائف</a>
+                <a href="courses.htm">الدورات</a>
+                <a href="about.htm">عن المنصة</a>
+                <a href="contact.htm">تواصل</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">تسجيل الدخول إلى خريج</h1>
+            <p class="hero-desc">
+                سجّل دخولك للاستفادة من جميع خدمات المنصة، مثل التقديم على الوظائف، متابعة الدورات، والتواصل مع الخريجين.
+            </p>
+        </section>
+        <!-- نموذج تسجيل الدخول داخل بطاقة -->
+        <section class="card">
+            <!-- نموذج تسجيل الدخول -->
+            <form>
+                <div>
+                    <label for="username">اسم المستخدم أو البريد الإلكتروني <span style="color:var(--alert);">*</span></label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div>
+                    <label for="password">كلمة المرور <span style="color:var(--alert);">*</span></label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-login">تسجيل الدخول</button>
+                <div class="form-links">
+                    <a href="#">نسيت كلمة المرور؟</a>
+                    <a href="#">إنشاء حساب جديد</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.htm">الرئيسية</a>
+                <a href="jobs.htm">الوظائف</a>
+                <a href="courses.htm">الدورات</a>
+                <a href="about.htm">عن المنصة</a>
+                <a href="contact.htm">تواصل</a>
+            </div>
+            <div class="footer-social">
+                <!-- أيقونات تواصل اجتماعي SVG بسيطة -->
+                <a href="#" title="تويتر" aria-label="تويتر">
+                    <svg width="20" height="20" fill="currentColor"><path d="M20 3.924a8.19 8.19 0 0 1-2.357.646A4.118 4.118 0 0 0 19.448 2.3a8.224 8.224 0 0 1-2.605.996A4.107 4.107 0 0 0 9.85 7.034a11.65 11.65 0 0 1-8.457-4.287a4.106 4.106 0 0 0 1.27 5.482A4.073 4.073 0 0 1 .8 7.15v.052a4.108 4.108 0 0 0 3.292 4.025a4.1 4.1 0 0 1-1.085.145c-.265 0-.522-.026-.772-.075a4.108 4.108 0 0 0 3.834 2.85A8.233 8.233 0 0 1 0 17.542a11.616 11.616 0 0 0 6.29 1.844c7.547 0 11.675-6.155 11.675-11.495c0-.175-.004-.349-.012-.522A8.18 8.18 0 0 0 20 3.924z"/></svg>
+                </a>
+                <a href="#" title="فيسبوك" aria-label="فيسبوك">
+                    <svg width="20" height="20" fill="currentColor"><path d="M18.896 0H1.104C.494 0 0 .494 0 1.104v17.792C0 19.506.494 20 1.104 20h9.583v-7.745H8.077V9.237h2.61V7.052c0-2.587 1.582-3.997 3.893-3.997c1.107 0 2.057.082 2.334.119v2.707h-1.601c-1.255 0-1.498.597-1.498 1.473v1.931h2.995l-.391 3.018h-2.604V20h5.104c.61 0 1.104-.494 1.104-1.104V1.104C20 .494 19.506 0 18.896 0"/></svg>
+                </a>
+                <a href="#" title="لينكدإن" aria-label="لينكدإن">
+                    <svg width="20" height="20" fill="currentColor"><path d="M18.146 18.146h-3.356v-4.356c0-1.04-.02-2.38-1.45-2.38c-1.45 0-1.672 1.13-1.672 2.3v4.436H8.312V7.5h3.222v1.46h.045c.45-.85 1.55-1.75 3.19-1.75c3.41 0 4.04 2.25 4.04 5.17v6.766zM4.146 6.04a1.95 1.95 0 1 1 0-3.9a1.95 1.95 0 0 1 0 3.9zm1.68 12.106H2.466V7.5h3.36v10.646zM20 0H0v20h20V0z"/></svg>
+                </a>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2025 خريج. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+    <!-- جافاسكريبت بسيط لقائمة الهاتف -->
+    <script>
+        // فتح وإغلاق قائمة الهاتف
+        function toggleNav() {
+            var navMobile = document.getElementById('navMobile');
+            navMobile.style.display = navMobile.style.display === 'flex' ? 'none' : 'flex';
+        }
+        // إغلاق القائمة عند تغيير حجم الشاشة
+        window.addEventListener('resize', function() {
+            if(window.innerWidth > 768) {
+                document.getElementById('navMobile').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>عن منصة خريج</title>
+    <!-- CSS Variables & Base Styles -->
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #3B82F6;
+            --background: #F9FAFB;
+            --text-main: #374151;
+            --text-secondary: #6B7280;
+            --accent: #F97316;
+            --alert: #EF4444;
+            --card-shadow: 0 2px 8px rgba(30,58,138,0.07);
+        }
+        body {
+            margin: 0;
+            font-family: 'Cairo', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text-main);
+            line-height: 1.7;
+            text-align: right;
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover, a:active {
+            color: var(--accent);
+        }
+        /* Header/Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.07);
+            z-index: 100;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav li a {
+            color: #fff;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        nav li a:hover, nav li a:active {
+            background: var(--secondary);
+            color: #fff;
+        }
+        /* Hamburger for mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: var(--primary);
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                box-shadow: var(--card-shadow);
+                padding: 1rem 0;
+            }
+            nav ul.open {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, var(--background) 70%, var(--secondary) 100%);
+            padding: 3rem 1rem 2rem 1rem;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-img {
+            position: absolute;
+            left: 2rem;
+            bottom: 1rem;
+            width: 120px;
+            height: 120px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--secondary);
+        }
+        @media (max-width: 768px) {
+            .hero {
+                align-items: stretch;
+                padding: 2rem 1rem 1.5rem 1rem;
+            }
+            .hero-img {
+                position: static;
+                margin: 1rem auto 0 auto;
+            }
+        }
+        /* قصة المنصة */
+        .story-section {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #fff;
+            box-shadow: var(--card-shadow);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+        }
+        .story-section h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .story-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+        /* الأهداف */
+        .goals-section {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .goals-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-weight: bold;
+        }
+        .goals-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .goal-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            transition: box-shadow 0.2s;
+        }
+        .goal-card:hover {
+            box-shadow: 0 4px 16px rgba(30,58,138,0.13);
+        }
+        .goal-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.7rem;
+        }
+        .goal-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .goal-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        /* الإحصائيات */
+        .stats-section {
+            background: var(--secondary);
+            color: #fff;
+            padding: 2rem 1rem;
+            margin: 2rem 0;
+        }
+        .stats-cards {
+            display: flex;
+            gap: 2rem;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .stat-card {
+            background: #fff;
+            color: var(--primary);
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 1.2rem 2rem;
+            min-width: 180px;
+            text-align: center;
+            margin-bottom: 1rem;
+            transition: box-shadow 0.2s;
+        }
+        .stat-card:hover {
+            box-shadow: 0 4px 16px rgba(30,58,138,0.13);
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        /* فريق العمل */
+        .team-section {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .team-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-weight: bold;
+        }
+        .team-cards {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .team-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 1.2rem;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1rem;
+            transition: box-shadow 0.2s;
+        }
+        .team-card:hover {
+            box-shadow: 0 4px 16px rgba(30,58,138,0.13);
+        }
+        .team-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--background);
+            margin-bottom: 0.7rem;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.07);
+        }
+        .team-name {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        .team-role {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .team-contact a {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin: 0 0.2rem;
+            transition: color 0.2s;
+        }
+        .team-contact a:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 768px) {
+            .team-cards {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        /* الشركاء */
+        .partners-section {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .partners-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-weight: bold;
+        }
+        .partners-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            align-items: center;
+            justify-items: center;
+        }
+        .partner-logo {
+            width: 90px;
+            height: 60px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+        }
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+        }
+        .cta-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        .cta-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .cta-btn:hover, .cta-btn:active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(30,58,138,0.13);
+        }
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 2rem 1rem 1rem 1rem;
+            margin-top: 2rem;
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .footer-links a {
+            color: #fff;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .footer-social a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+        .footer-social a:hover {
+            color: var(--accent);
+        }
+        .footer-copy {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+        }
+        /* Print Styles */
+        @media print {
+            header, .hero-img, .cta-section, footer {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .story-section, .goals-section, .stats-section, .team-section, .partners-section {
+                box-shadow: none !important;
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 0 1rem 0 !important;
+            }
+        }
+    </style>
+    <!-- Icons (Font Awesome CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navbar ثابت -->
+    <header>
+        <div class="navbar">
+            <div class="logo">خريج</div>
+            <nav>
+                <ul id="nav-list">
+                    <li><a href="index.htm">الرئيسية</a></li>
+                    <li><a href="jobs.htm">الوظائف</a></li>
+                    <li><a href="courses.htm">الدورات</a></li>
+                    <li><a href="about.htm" class="active">عن المنصة</a></li>
+                    <li><a href="contact.htm">تواصل</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger-btn" aria-label="فتح القائمة" tabindex="0">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section تعريفي -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">عن منصة خريج</h1>
+            <p class="hero-desc">
+                منصة خريج تهدف لربط الخريجين بسوق العمل، وتوفير فرص وظيفية وتدريبية، وتسهيل التواصل بين الشركات والجامعات والخريجين لتحقيق مستقبل مهني أفضل للجميع.
+            </p>
+        </div>
+        <div class="hero-img">
+            <!-- أيقونة تعبّر عن العمل الجماعي -->
+            <i class="fas fa-users"></i>
+        </div>
+    </section>
+    <!-- Section قصة المنصة -->
+    <section class="story-section">
+        <!-- قصة المنصة -->
+        <h2>قصة المنصة</h2>
+        <p>
+            بدأت منصة خريج من الحاجة المتزايدة لربط الخريجين بسوق العمل بشكل فعّال. أُنشئت المنصة عام 2022 بمبادرة من مجموعة من الأكاديميين ورواد الأعمال، بهدف تسهيل انتقال الطلاب من الدراسة إلى العمل. خلال فترة قصيرة، تم نشر أكثر من 500 وظيفة، وتسجيل أكثر من 2000 خريج، والتعاون مع 30 شركة ومؤسسة تعليمية. المنصة مستمرة في تطوير خدماتها لتحقيق أثر أكبر في المجتمع.
+        </p>
+    </section>
+    <!-- Section الأهداف -->
+    <section class="goals-section">
+        <div class="goals-title">أهداف المنصة</div>
+        <div class="goals-cards">
+            <!-- بطاقة هدف 1 -->
+            <div class="goal-card">
+                <div class="goal-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="goal-title">توفير فرص وظيفية</div>
+                <div class="goal-desc">ربط الخريجين بأحدث الوظائف في السوق المحلي والعالمي.</div>
+            </div>
+            <!-- بطاقة هدف 2 -->
+            <div class="goal-card">
+                <div class="goal-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="goal-title">تطوير المهارات</div>
+                <div class="goal-desc">تقديم دورات تدريبية وورش عمل لتعزيز مهارات الخريجين.</div>
+            </div>
+            <!-- بطاقة هدف 3 -->
+            <div class="goal-card">
+                <div class="goal-icon"><i class="fas fa-handshake"></i></div>
+                <div class="goal-title">تعزيز التعاون</div>
+                <div class="goal-desc">تسهيل التواصل بين الشركات، الجامعات، والخريجين.</div>
+            </div>
+            <!-- بطاقة هدف 4 -->
+            <div class="goal-card">
+                <div class="goal-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="goal-title">دعم التطوير المهني</div>
+                <div class="goal-desc">متابعة تطور الخريجين وتقديم الإرشاد المهني المستمر.</div>
+            </div>
+        </div>
+    </section>
+    <!-- Section الإحصائيات -->
+    <section class="stats-section">
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">وظيفة منشورة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2000+</div>
+                <div class="stat-label">خريج مسجّل</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">شركة متعاونة</div>
+            </div>
+        </div>
+    </section>
+    <!-- Section فريق العمل -->
+    <section class="team-section">
+        <div class="team-title">فريق العمل</div>
+        <div class="team-cards">
+            <!-- بطاقة عضو فريق 1 -->
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/70?u=1" alt="صورة العضو" class="team-img">
+                <div class="team-name">أحمد محمد</div>
+                <div class="team-role">مدير المشروع</div>
+                <div class="team-contact">
+                    <a href="mailto:ahmad@khareejtek.com" title="بريد إلكتروني"><i class="fas fa-envelope"></i></a>
+                    <a href="https://twitter.com/ahmad" target="_blank" title="تويتر"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <!-- بطاقة عضو فريق 2 -->
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/70?u=2" alt="صورة العضو" class="team-img">
+                <div class="team-name">سارة احمد</div>
+                <div class="team-role">تطوير الأعمال</div>
+                <div class="team-contact">
+                    <a href="mailto:sara@khareejtek.com" title="بريد إلكتروني"><i class="fas fa-envelope"></i></a>
+                    <a href="https://linkedin.com/in/sara" target="_blank" title="لينكدإن"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <!-- بطاقة عضو فريق 3 -->
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/70?u=3" alt="صورة العضو" class="team-img">
+                <div class="team-name">امير داود</div>
+                <div class="team-role">تقنية المعلومات</div>
+                <div class="team-contact">
+                    <a href="mailto:mohammad@khareejtek.com" title="بريد إلكتروني"><i class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/mohammad" target="_blank" title="جيت هب"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section الشركاء -->
+    <section class="partners-section">
+        <div class="partners-title">الشركاء</div>
+        <div class="partners-logos">
+            <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Microsoft_logo.svg" alt="شعار مايكروسوفت" width="80"></div>
+            <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Google_G_Logo.svg" alt="شعار جوجل" width="50"></div>
+            <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Logo_universite_paris_8.svg" alt="جامعة باريس 8" width="70"></div>
+            <div class="partner-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Logo_Twitter.svg" alt="شعار تويتر" width="50"></div>
+        </div>
+    </section>
+    <!-- CTA نهائي -->
+    <section class="cta-section">
+        <div class="cta-title">انضم الآن إلى منصة خريج وابدأ رحلتك المهنية أو تعاون معنا كشريك!</div>
+        <a href="/register.htm"><button class="cta-btn">سجّل الآن</button></a>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.htm">الرئيسية</a>
+                <a href="jobs.htm">الوظائف</a>
+                <a href="courses.htm">الدورات</a>
+                <a href="about.htm">عن المنصة</a>
+                <a href="contact.htm">تواصل</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://twitter.com/khareejtek" target="_blank" title="تويتر"><i class="fab fa-twitter"></i></a>
+                <a href="https://linkedin.com/company/khareejtek" target="_blank" title="لينكدإن"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:info@khareejtek.com" title="بريد إلكتروني"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-copy">
+            &copy; 2024 خريج. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+    <!-- سلوك زر الهامبرغر للقائمة -->
+    <script>
+        // Hamburger menu toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navList = document.getElementById('nav-list');
+        hamburgerBtn.addEventListener('click', () => {
+            navList.classList.toggle('open');
+        });
+        hamburgerBtn.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') navList.classList.toggle('open');
+        });
+        // إغلاق القائمة عند الضغط خارجها (للجوال)
+        document.addEventListener('click', (e) => {
+            if (!hamburgerBtn.contains(e.target) && !navList.contains(e.target)) {
+                navList.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html></div>

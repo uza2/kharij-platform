@@ -1,0 +1,718 @@
+<!--
+تم استخدام خط Google Font "Cairo" للغة العربية لعرض أفضل.
+يمكنك استبداله بخط نظامي إذا رغبت.
+-->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>خريج - الدورات التدريبية</title>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* متغيرات الألوان */
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #3B82F6;
+            --background: #F9FAFB;
+            --text-main: #374151;
+            --text-secondary: #6B7280;
+            --accent: #F97316;
+            --alert: #EF4444;
+            --card-radius: 1rem;
+            --card-shadow: 0 2px 8px rgba(30,58,138,0.07);
+        }
+
+        /* إعدادات الخطوط والاتجاه */
+        html, body {
+            font-family: 'Cairo', system-ui, sans-serif;
+            background: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* إعدادات عامة للأزرار */
+        .btn {
+            display: inline-block;
+            padding: 0.75em 1.5em;
+            border-radius: 0.5em;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 1px 4px rgba(30,58,138,0.08);
+            text-decoration: none;
+        }
+        .btn:hover, .btn:focus {
+            background: var(--secondary);
+            box-shadow: 0 2px 8px rgba(59,130,246,0.12);
+        }
+        .btn:active {
+            background: var(--accent);
+        }
+        .btn-small {
+            padding: 0.4em 1em;
+            font-size: 0.95em;
+            border-radius: 0.4em;
+        }
+
+        /* الروابط */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover, a:focus {
+            color: var(--accent);
+        }
+
+        /* Header ثابت */
+        header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.07);
+            z-index: 100;
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5em 1em;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            gap: 1em;
+            background: #fff;
+            position: absolute;
+            top: 100%;
+            right: 1em;
+            min-width: 180px;
+            box-shadow: var(--card-shadow);
+            border-radius: 0.5em;
+            padding: 1em 0.5em;
+        }
+        .nav-links a {
+            padding: 0.5em 1em;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .nav-toggle {
+            background: none;
+            border: none;
+            font-size: 2em;
+            color: var(--primary);
+            cursor: pointer;
+            margin-left: 1em;
+            display: block;
+        }
+
+        /* إظهار الروابط في الشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex !important;
+                position: static;
+                flex-direction: row;
+                gap: 2em;
+                background: none;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0;
+                min-width: unset;
+            }
+            .nav-toggle {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(90deg, var(--background) 60%, #e0e7ff 100%);
+            padding: 2.5em 1em 2em 1em;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1.5em;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            max-width: 500px;
+            z-index: 1;
+        }
+        .hero-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5em;
+        }
+        .hero-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1em;
+            font-size: 1.1em;
+        }
+        .hero-img {
+            width: 120px;
+            height: 120px;
+            background: #e5e7eb;
+            border-radius: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: var(--secondary);
+            position: absolute;
+            left: 1em;
+            bottom: 1em;
+            z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .hero {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 3em 2em;
+            }
+            .hero-img {
+                position: static;
+                width: 180px;
+                height: 180px;
+                font-size: 4em;
+            }
+        }
+
+        /* تصنيفات الدورات */
+        .categories-section {
+            padding: 2em 1em;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .categories-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1em;
+        }
+        .categories-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1em;
+        }
+        @media (min-width: 768px) {
+            .categories-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .categories-list {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .category-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1.2em;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.7em;
+            min-height: 140px;
+        }
+        .category-icon {
+            font-size: 2em;
+            color: var(--secondary);
+            margin-bottom: 0.3em;
+        }
+        .category-name {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.3em;
+        }
+
+        /* قائمة الدورات */
+        .courses-section {
+            padding: 2em 1em;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .courses-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1em;
+        }
+        .courses-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1em;
+        }
+        @media (min-width: 768px) {
+            .courses-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .course-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1em;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7em;
+            min-height: 220px;
+        }
+        .course-img {
+            width: 100%;
+            height: 90px;
+            background: #e5e7eb;
+            border-radius: 0.7em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: var(--secondary);
+            margin-bottom: 0.5em;
+        }
+        .course-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1em;
+        }
+        .course-info {
+            color: var(--text-secondary);
+            font-size: 0.97em;
+            margin-bottom: 0.2em;
+        }
+        .course-price {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5em;
+        }
+
+        /* دورة مميزة */
+        .featured-section {
+            padding: 2em 1em;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .featured-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1em;
+        }
+        .featured-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            padding: 2em 1em;
+            display: flex;
+            flex-direction: column;
+            gap: 1em;
+            align-items: flex-end;
+        }
+        .featured-img {
+            width: 100%;
+            height: 120px;
+            background: #e5e7eb;
+            border-radius: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: var(--secondary);
+            margin-bottom: 0.7em;
+        }
+        .featured-desc {
+            color: var(--text-secondary);
+            margin-bottom: 0.7em;
+        }
+        .featured-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0.7em 0;
+            color: var(--text-main);
+        }
+        .featured-features li {
+            margin-bottom: 0.3em;
+            padding-right: 1em;
+            position: relative;
+        }
+        .featured-features li::before {
+            content: "✔";
+            color: var(--accent);
+            position: absolute;
+            right: 0;
+            font-size: 1em;
+        }
+        @media (min-width: 768px) {
+            .featured-card {
+                flex-direction: row-reverse;
+                align-items: center;
+                gap: 2em;
+            }
+            .featured-img {
+                width: 180px;
+                height: 180px;
+                margin-bottom: 0;
+            }
+            .featured-content {
+                flex: 1;
+            }
+        }
+
+        /* أراء المتدربين */
+        .testimonials-section {
+            padding: 2em 1em;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .testimonials-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1em;
+        }
+        .testimonials-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1em;
+        }
+        @media (min-width: 768px) {
+            .testimonials-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .testimonial-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1.2em;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.7em;
+            min-height: 160px;
+        }
+        .testimonial-img {
+            width: 48px;
+            height: 48px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: var(--secondary);
+            margin-bottom: 0.3em;
+        }
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1em;
+        }
+        .testimonial-major {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            margin-bottom: 0.3em;
+        }
+        .testimonial-text {
+            color: var(--text-main);
+            font-size: 0.97em;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 2em 1em 1em 1em;
+            margin-top: 2em;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5em;
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7em;
+        }
+        .footer-links a {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1em;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .footer-social {
+            display: flex;
+            gap: 1em;
+            margin-top: 0.7em;
+        }
+        .footer-social-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3em;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .footer-social-icon:hover {
+            background: var(--accent);
+        }
+        .footer-copyright {
+            margin-top: 1em;
+            font-size: 0.95em;
+            color: #e5e7eb;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .footer-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+            .footer-links {
+                flex-direction: row;
+                gap: 2em;
+            }
+            .footer-social {
+                margin-top: 0;
+            }
+        }
+
+        /* طباعة */
+        @media print {
+            header, footer, .nav-toggle, .hero-img, .category-icon, .course-img, .featured-img, .testimonial-img, .footer-social {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .card, .category-card, .course-card, .featured-card, .testimonial-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc;
+            }
+            a, .btn {
+                color: #000 !important;
+                background: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header ثابت مع شعار ونفبار -->
+    <header>
+        <div class="header-container">
+            <div class="logo">خريج</div>
+            <nav>
+                <button class="nav-toggle" aria-label="القائمة" onclick="document.querySelector('.nav-links').classList.toggle('show')">&#9776;</button>
+                <div class="nav-links">
+                    <a href="index.htm">الرئيسية</a>
+                    <a href="jobs.htm">الوظائف</a>
+                    <a href="courses.htm">الدورات</a>
+                    <a href="about.htm">عن المنصة</a>
+                    <a href="contact.htm">تواصل</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">الدورات التدريبية</h1>
+                <p class="hero-desc">
+                    عزز فرصك في سوق العمل عبر اكتساب مهارات جديدة من خلال الدورات التدريبية المتنوعة على منصتنا.
+                </p>
+                <a href="#" class="btn">سجّل الآن</a>
+            </div>
+            <div class="hero-img">
+                <!-- صورة مكانية (أيقونة كتاب) -->
+                📚
+            </div>
+        </section>
+
+        <!-- تصنيفات الدورات -->
+        <section class="categories-section">
+            <h2 class="categories-title">تصنيفات الدورات</h2>
+            <div class="categories-list">
+                <article class="category-card">
+                    <div class="category-icon">💻</div>
+                    <div class="category-name">برمجة</div>
+                    <a href="#" class="btn btn-small">عرض الدورات</a>
+                </article>
+                <article class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <div class="category-name">تصميم</div>
+                    <a href="#" class="btn btn-small">عرض الدورات</a>
+                </article>
+                <article class="category-card">
+                    <div class="category-icon">📈</div>
+                    <div class="category-name">إدارة</div>
+                    <a href="#" class="btn btn-small">عرض الدورات</a>
+                </article>
+                <article class="category-card">
+                    <div class="category-icon">🌐</div>
+                    <div class="category-name">لغات</div>
+                    <a href="#" class="btn btn-small">عرض الدورات</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- قائمة الدورات المتاحة -->
+        <section class="courses-section">
+            <h2 class="courses-title">الدورات المتاحة</h2>
+            <div class="courses-list">
+                <article class="course-card">
+                    <div class="course-img">🖥️</div>
+                    <div class="course-name">مقدمة في تطوير الويب</div>
+                    <div class="course-info">المدرب: أحمد علي</div>
+                    <div class="course-info">المدة: 4 أسابيع</div>
+                    <div class="course-price">مجانية</div>
+                    <a href="#" class="btn btn-small">سجّل الآن</a>
+                </article>
+                <article class="course-card">
+                    <div class="course-img">🎨</div>
+                    <div class="course-name">أساسيات التصميم الجرافيكي</div>
+                    <div class="course-info">المدرب: سارة محمد</div>
+                    <div class="course-info">المدة: 6 أسابيع</div>
+                    <div class="course-price">25000 دينار</div>
+                    <a href="#" class="btn btn-small">سجّل الآن</a>
+                </article>
+                <article class="course-card">
+                    <div class="course-img">🌐</div>
+                    <div class="course-name">اللغة الإنجليزية للمبتدئين</div>
+                    <div class="course-info">المدرب: خالد يوسف</div>
+                    <div class="course-info">المدة: 8 أسابيع</div>
+                    <div class="course-price">مجانية</div>
+                    <a href="#" class="btn btn-small">سجّل الآن</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- دورة مميزة -->
+        <section class="featured-section">
+            <h2 class="featured-title">دورة مميزة</h2>
+            <article class="featured-card">
+                <div class="featured-img">💡</div>
+                <div class="featured-content">
+                    <div class="course-name">إدارة المشاريع الاحترافية</div>
+                    <div class="featured-desc">
+                        دورة شاملة لتعلم أساسيات ومهارات إدارة المشاريع الحديثة، مع تطبيقات عملية وأمثلة واقعية.
+                    </div>
+                    <ul class="featured-features">
+                        <li>شهادة معتمدة</li>
+                        <li>تطبيقات عملية</li>
+                        <li>دعم فني مباشر</li>
+                    </ul>
+                    <a href="#" class="btn">سجّل في الدورة</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- أراء المتدربين -->
+        <section class="testimonials-section">
+            <h2 class="testimonials-title">أراء المتدربين</h2>
+            <div class="testimonials-list">
+                <article class="testimonial-card">
+                    <div class="testimonial-img">👩‍🎓</div>
+                    <div class="testimonial-name">منى عرفات</div>
+                    <div class="testimonial-major">تصميم جرافيكي</div>
+                    <div class="testimonial-text">
+                        استفدت كثيرًا من الدورة، الشرح كان واضح والدعم ممتاز. أنصح الجميع بالتسجيل!
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-img">👨‍💻</div>
+                    <div class="testimonial-name">سامي البصراوي</div>
+                    <div class="testimonial-major">برمجة</div>
+                    <div class="testimonial-text">
+                        منصة رائعة ودوراتها متجددة. حصلت على وظيفة بعد إتمام دورة تطوير الويب.
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-img">👩‍🏫</div>
+                    <div class="testimonial-name">زهراء علي</div>
+                    <div class="testimonial-major">لغات</div>
+                    <div class="testimonial-text">
+                        تجربة تعليمية مميزة، المحتوى غني والمدربين محترفين. شكرًا خريج!
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <nav class="footer-links">
+                <a href="index.htm">الرئيسية</a>
+                <a href="jobs.htm">الوظائف</a>
+                <a href="courses.htm">الدورات</a>
+                <a href="about.htm">عن المنصة</a>
+                <a href="contact.htm">تواصل</a>
+            </nav>
+            <div>
+                <div class="footer-social">
+                    <a href="#" class="footer-social-icon" title="تويتر">🐦</a>
+                    <a href="#" class="footer-social-icon" title="فيسبوك">📘</a>
+                    <a href="#" class="footer-social-icon" title="واتساب">💬</a>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2024 خريج. جميع الحقوق محفوظة.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- سلوك زر القاذف (الهامبرغر) -->
+    <script>
+        // إغلاق القائمة عند الضغط خارجها
+        document.addEventListener('click', function(e) {
+            const navLinks = document.querySelector('.nav-links');
+            const navToggle = document.querySelector('.nav-toggle');
+            if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                navLinks.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

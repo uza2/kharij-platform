@@ -1,0 +1,667 @@
+<!-- 
+    استخدمنا Google Fonts: "Cairo" للخط العربي الحديث
+    https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap
+-->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--<link rel="stylesheet" href="styles.css">-->
+    <title>وظائف الخريجين | خريج</title>
+    <!-- Cairo Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // سلوك زر الهامبرغر للجوال
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileNav = document.querySelector('.mobile-nav');
+            if (hamburger && mobileNav) {
+                hamburger.addEventListener('click', function() {
+                    mobileNav.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Header ثابت مع شعار ونفبار -->
+    <header>
+        <div class="header-container">
+            <div class="logo">خريج</div>
+            <nav>
+                <div class="nav-links">
+                    <a href="index.htm">الرئيسية</a>
+                    <a href="jobs.htm">الوظائف</a>
+                    <a href="courses.htm">الدورات</a>
+                    <a href="about.htm">عن المنصة</a>
+                    <a href="contact.htm">تواصل</a>
+                </div>
+                <div class="hamburger" tabindex="0" aria-label="فتح القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="mobile-nav">
+                    <a href="index.htm">الرئيسية</a>
+                    <a href="jobs.htm">الوظائف</a>
+                    <a href="courses.htm">الدورات</a>
+                    <a href="about.htm">عن المنصة</a>
+                    <a href="contact.htm">تواصل</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">وظائف الخريجين</h1>
+            <p class="hero-desc">اكتشف أحدث الفرص الوظيفية للخريجين في مختلف التخصصات والمدن. جميع الوظائف محدثة باستمرار.</p>
+            <button class="hero-btn">استعرض جميع الوظائف</button>
+        </section>
+
+        <!-- فلترة الوظائف -->
+        <section class="filter-section" aria-label="فلترة الوظائف">
+            <form class="filter-fields">
+                <div>
+                    <label for="major">التخصص</label>
+                    <select id="major" name="major">
+                        <option value="">كل التخصصات</option>
+                        <option value="cs">علوم الحاسوب</option>
+                        <option value="eng">هندسة</option>
+                        <option value="bus">إدارة أعمال</option>
+                        <option value="med">طب</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="city">المدينة</label>
+                    <select id="city" name="city">
+                        <option value="">كل المدن</option>
+                        <option value="riyadh">بغداد</option>
+                        <option value="jeddah">البصرة</option>
+                        <option value="dammam">اربيل</option>
+                        <option value="makkah">الانبار</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="type">نوع العمل</label>
+                    <select id="type" name="type">
+                        <option value="">الكل</option>
+                        <option value="full">دوام كامل</option>
+                        <option value="part">دوام جزئي</option>
+                    </select>
+                </div>
+            </form>
+            <button class="filter-btn">بحث</button>
+        </section>
+
+        <!-- قائمة الوظائف -->
+        <section class="jobs-section">
+            <div class="jobs-list">
+                <!-- بطاقة وظيفة 1 -->
+                <article class="job-card">
+                    <div class="job-title">مبرمج ويب</div>
+                    <div class="job-meta">
+                        <span>شركة التقنية الحديثة</span>
+                        <span>بغداد</span>
+                        <span>منذ يومين</span>
+                    </div>
+                    <div class="job-skills">
+                        <span class="skill-badge">HTML</span>
+                        <span class="skill-badge">CSS</span>
+                        <span class="skill-badge">JavaScript</span>
+                    </div>
+                    <button class="job-apply-btn">تقديم الآن</button>
+                </article>
+                <!-- بطاقة وظيفة 2 -->
+                <article class="job-card">
+                    <div class="job-title">محاسب مالي</div>
+                    <div class="job-meta">
+                        <span>شركة المحاسبة الذكية</span>
+                        <span>البصرة</span>
+                        <span>منذ 4 أيام</span>
+                    </div>
+                    <div class="job-skills">
+                        <span class="skill-badge">Excel</span>
+                        <span class="skill-badge">تحليل مالي</span>
+                    </div>
+                    <button class="job-apply-btn">تقديم الآن</button>
+                </article>
+                <!-- بطاقة وظيفة 3 -->
+                <article class="job-card">
+                    <div class="job-title">مهندس كهرباء</div>
+                    <div class="job-meta">
+                        <span>شركة الطاقة الوطنية</span>
+                        <span>السليمانية</span>
+                        <span>منذ أسبوع</span>
+                    </div>
+                    <div class="job-skills">
+                        <span class="skill-badge">AutoCAD</span>
+                        <span class="skill-badge">تحليل الدوائر</span>
+                    </div>
+                    <button class="job-apply-btn">تقديم الآن</button>
+                </article>
+                <!-- بطاقة وظيفة 4 -->
+                <article class="job-card">
+                    <div class="job-title">مصمم جرافيك</div>
+                    <div class="job-meta">
+                        <span>وكالة الإبداع</span>
+                        <span>الموصل</span>
+                        <span>منذ 3 أيام</span>
+                    </div>
+                    <div class="job-skills">
+                        <span class="skill-badge">Photoshop</span>
+                        <span class="skill-badge">Illustrator</span>
+                    </div>
+                    <button class="job-apply-btn">تقديم الآن</button>
+                </article>
+                <!-- بطاقة وظيفة 5 -->
+                <article class="job-card">
+                    <div class="job-title">أخصائي تسويق رقمي</div>
+                    <div class="job-meta">
+                        <span>شركة التسويق الذكي</span>
+                        <span>اربيل</span>
+                        <span>منذ يوم</span>
+                    </div>
+                    <div class="job-skills">
+                        <span class="skill-badge">SEO</span>
+                        <span class="skill-badge">Google Ads</span>
+                    </div>
+                    <button class="job-apply-btn">تقديم الآن</button>
+                </article>
+                <!-- بطاقة وظيفة 6 -->
+                <article class="job-card">
+                    <div class="job-title">طبيب عام</div>
+                    <div class="job-meta">
+                        <span>مستشفى الراهبات</span>
+                        <span>بغداد</span>
+                        <span>منذ يومين</span>
+                    </div>
+                    <div class="job-skills">
+                        <span class="skill-badge">تشخيص</span>
+                        <span class="skill-badge">رعاية المرضى</span>
+                    </div>
+                    <button class="job-apply-btn">تقديم الآن</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- قسم التلميحات للتقديم -->
+        <section class="tips-section" aria-label="نصائح للتقديم">
+            <div class="tips-list">
+                <div class="tip-item">
+                    <span class="tip-icon" style="color:var(--secondary)">
+                        <!-- أيقونة ملف (سيرة ذاتية) -->
+                        <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="3" width="14" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 7h6M8 11h6M8 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>جهّز سيرتك الذاتية بشكل احترافي</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon" style="color:var(--accent)">
+                        <!-- أيقونة بحث -->
+                        <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/><path d="M17 17l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>ابحث عن معلومات الشركة قبل التقديم</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon" style="color:var(--alert)">
+                        <!-- أيقونة بريد -->
+                        <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="6" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 6l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>تابع بريدك الإلكتروني باستمرار</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer بسيط -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <div class="footer-links">
+                    <a href="index.htm">الرئيسية</a>
+                    <a href="jobs.htm">الوظائف</a>
+                    <a href="courses.htm">الدورات</a>
+                    <a href="about.htm">عن المنصة</a>
+                    <a href="contact.htm">تواصل</a>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2024 خريج. جميع الحقوق محفوظة.
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="#" title="تويتر" aria-label="تويتر">
+                    <!-- أيقونة تويتر -->
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M17.316 6.246c.008.17.008.34.008.51 0 5.19-3.95 11.18-11.18 11.18A11.13 11.13 0 0 1 0 15.29c.23.027.46.04.7.04a7.89 7.89 0 0 0 4.89-1.68 3.94 3.94 0 0 1-3.68-2.74c.24.037.48.06.73.06.35 0 .69-.05 1.01-.13a3.93 3.93 0 0 1-3.15-3.85v-.05c.53.3 1.13.48 1.77.5a3.93 3.93 0 0 1-1.22-5.24 11.16 11.16 0 0 0 8.1 4.1c-.16-.67-.16-1.37.05-2a3.93 3.93 0 0 1 6.8-3.58 7.86 7.86 0 0 0 2.5-.96 3.93 3.93 0 0 1-1.73 2.17 7.86 7.86 0 0 0 2.25-.62 8.41 8.41 0 0 1-1.97 2.05z"/></svg>
+                </a>
+                <a href="#" title="لينكدإن" aria-label="لينكدإن">
+                    <!-- أيقونة لينكدإن -->
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M16.667 16.667h-2.5v-4.167c0-.992-.808-1.8-1.8-1.8s-1.8.808-1.8 1.8v4.167h-2.5V7.5h2.5v1.25c.583-.833 1.583-1.25 2.5-1.25 2.067 0 3.75 1.683 3.75 3.75v5.417zM5 6.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm1.25 10.417h-2.5V7.5h2.5v9.167z"/></svg>
+                </a>
+                <a href="#" title="واتساب" aria-label="واتساب">
+                    <!-- أيقونة واتساب -->
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.667a8.33 8.33 0 0 0-7.22 12.6L1.25 18.75l4.56-1.5A8.33 8.33 0 1 0 10 1.667zm0 15a6.67 6.67 0 0 1-3.39-.92l-.24-.14-2.71.89.9-2.62-.16-.25A6.67 6.67 0 1 1 10 16.667zm3.06-4.47c-.17-.09-1-.5-1.16-.56-.16-.06-.28-.09-.4.09-.12.18-.46.56-.56.68-.1.12-.21.13-.39.04-.18-.09-.76-.28-1.45-.89-.54-.48-.9-1.07-1-1.25-.1-.18-.01-.28.08-.37.08-.08.18-.21.27-.32.09-.11.12-.19.18-.32.06-.13.03-.24-.01-.33-.04-.09-.4-.96-.55-1.32-.15-.36-.3-.31-.41-.32-.1-.01-.22-.01-.34-.01-.12 0-.31.04-.47.18-.16.14-.62.6-.62 1.46 0 .86.63 1.7.72 1.82.09.12 1.23 1.88 3.01 2.56.42.14.75.23 1.01.29.42.09.8.08 1.1.05.34-.03 1.04-.42 1.19-.82.15-.4.15-.74.11-.82-.04-.08-.15-.12-.32-.2z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <style>
+        /* متغيرات الألوان */
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #3B82F6;
+            --background: #F9FAFB;
+            --text-main: #374151;
+            --text-secondary: #6B7280;
+            --accent: #F97316;
+            --alert: #EF4444;
+        }
+
+        /* إعدادات عامة للصفحة */
+        body {
+            font-family: 'Cairo', Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover, a:active {
+            color: var(--accent);
+        }
+
+        /* Header ثابت أعلى الصفحة */
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: var(--primary);
+            color: #fff;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.07);
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .nav-links a {
+            color: #fff;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .nav-links a:hover, .nav-links a:active {
+            background: var(--secondary);
+        }
+        /* زر الهامبرغر للشاشات الصغيرة */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        /* قائمة الروابط المنبثقة للجوال */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background: var(--primary);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            box-shadow: 0 4px 12px rgba(30,58,138,0.09);
+        }
+        .mobile-nav a {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px; /* ارتفاع الهيدر */
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            color: #fff;
+            padding: 2.5rem 1rem 2rem 1rem;
+            text-align: right;
+        }
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #e0e7ff;
+        }
+        .hero-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(249,115,22,0.09);
+            transition: background 0.2s;
+        }
+        .hero-btn:hover, .hero-btn:active {
+            background: var(--alert);
+        }
+
+        /* فلترة الوظائف */
+        .filter-section {
+            background: #fff;
+            margin: 2rem auto 1.5rem auto;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.07);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .filter-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .filter-fields label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        .filter-fields select {
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            font-size: 1rem;
+            background: var(--background);
+            color: var(--text-main);
+        }
+        .filter-btn {
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+        .filter-btn:hover, .filter-btn:active {
+            background: var(--primary);
+        }
+
+        /* قائمة الوظائف */
+        .jobs-section {
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            padding: 0 1rem;
+        }
+        .jobs-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        /* بطاقة الوظيفة */
+        article.job-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.07);
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: box-shadow 0.2s;
+        }
+        article.job-card:hover {
+            box-shadow: 0 4px 16px rgba(59,130,246,0.13);
+        }
+        .job-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        .job-meta {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .job-skills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0;
+        }
+        .skill-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-weight: 500;
+            box-shadow: 0 1px 4px rgba(249,115,22,0.07);
+        }
+        .job-apply-btn {
+            align-self: flex-start;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .job-apply-btn:hover, .job-apply-btn:active {
+            background: var(--primary);
+        }
+
+        /* قسم التلميحات */
+        .tips-section {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1.5rem 1rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(249,115,22,0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .tip-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-main);
+        }
+        .tip-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background);
+            border-radius: 50%;
+            box-shadow: 0 1px 4px rgba(59,130,246,0.07);
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 2rem 1rem 1rem 1rem;
+            margin-top: 2rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover, .footer-links a:active {
+            color: var(--accent);
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--secondary);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.3rem;
+            transition: background 0.2s;
+        }
+        .footer-social a:hover, .footer-social a:active {
+            background: var(--accent);
+        }
+        .footer-copyright {
+            font-size: 0.95rem;
+            color: #e0e7ff;
+            margin-top: 1rem;
+        }
+
+        /* استجابة الشاشات */
+        @media (min-width: 768px) {
+            .header-container {
+                padding: 1rem 2rem;
+            }
+            .hero {
+                padding: 3rem 2rem 2.5rem 2rem;
+                font-size: 1.1rem;
+            }
+            .filter-section {
+                flex-direction: row;
+                align-items: flex-end;
+                gap: 2rem;
+            }
+            .filter-fields {
+                flex-direction: row;
+                gap: 1.5rem;
+                flex: 1;
+            }
+            .filter-btn {
+                margin-top: 0;
+            }
+            .jobs-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tips-list {
+                flex-direction: row;
+                gap: 2rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .jobs-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .footer-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+        }
+        /* إظهار زر الهامبرغر وإخفاء الروابط في الجوال */
+        @media (max-width: 767px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .mobile-nav.active {
+                display: flex;
+            }
+        }
+
+        /* طباعة الصفحة */
+        @media print {
+            header, footer, .filter-section, .tips-section {
+                display: none !important;
+            }
+            .hero {
+                margin-top: 0 !important;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+            article.job-card {
+                box-shadow: none !important;
+                border: 1px solid #e5e7eb;
+            }
+        }
+    </style>
+    
+</body>
+
+</html>
